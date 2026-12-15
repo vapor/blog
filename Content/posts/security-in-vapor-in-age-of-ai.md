@@ -6,7 +6,7 @@ author: 0xTim
 ---
 # Security in Vapor in the age of AI
 
-There's been a lot of noise about AI and cryptography in the last week or so. Eight tech companies put out a [joint statement](https://openai.com/index/joint-statement-post-quantum-cryptography/) asking organisations to speed up their move to post-quantum cryptography, the NSA issued [an advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) for US National Security Systems, and Cloudflare [brought forward its post-quantum plans](https://blog.cloudflare.com/project-quantum-leap/) to 2027. There's even some unverified rumours of RSA being broken. So what does this mean if you're running a Vapor app? The good news is that both Vapor 4 and Vapor 5 can already negotiate post-quantum key exchange over TLS.
+There's been a lot of noise about AI and cryptography in the last week or so. Eight tech companies put out a [joint statement](https://openai.com/index/joint-statement-post-quantum-cryptography/) asking organisations to speed up their move to post-quantum cryptography, the NSA issued [an advisory](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) for US National Security Systems, and Cloudflare [brought forward its post-quantum plans](https://blog.cloudflare.com/project-quantum-leap/) to 2027. There are even some unverified rumours of RSA being broken. So what does this mean if you're running a Vapor app? The good news is that both Vapor 4 and Vapor 5 can already negotiate post-quantum key exchange over TLS.
 
 ## What's Actually Changed?
 
@@ -20,7 +20,7 @@ We've rolled out CloudFront's `TLSv1.2_2025` security policy and enabled HTTP/3 
 
 ## What Do You Need to Do?
 
-For those building and running Vapor applications, it's a good idea to ensure your TLS configurations support post-quantum key exchange. For most apps running behind a CDN, reverse proxy, or load balancer, you don't need to do anything in Vapor. However you should check your TLS settings for the termination point to ensure that it supports hybrid key exchange to protect your users' traffic. If you're terminating TLS directly in Vapor, you can configure the TLS settings to support hybrid key exchange. Both Vapor 4 and Vapor 5 support negotiating `X25519MLKEM768` with clients that offer it, thanks to SwiftNIO SSL. 
+For those building and running Vapor applications, it's a good idea to ensure your TLS configurations support post-quantum key exchange. For most apps running behind a CDN, reverse proxy, or load balancer, you don't need to do anything in Vapor. However, you should check your TLS settings for the termination point to ensure that it supports hybrid key exchange to protect your users' traffic. If you're terminating TLS directly in Vapor, you can configure the TLS settings to support hybrid key exchange. Both Vapor 4 and Vapor 5 support negotiating `X25519MLKEM768` with clients that offer it, thanks to SwiftNIO SSL. 
 
 ### Configuring Vapor 4
 
@@ -84,9 +84,9 @@ A [previous blog post](/posts/post-quantum-jwtkit/) explains how to use JWTKit's
 Other than post-quantum cryptography, there are other security aspects to think about. Swift has two big strengths going for it:
 
 * memory safety - use after free and buffer overflows don't really exist in Swift, and the adoption of strict memory safety ensures that anytime we are reaching for low-level APIS, we can be deliberate about how we use them, and make sure they're safe
-* no runtime execution - you don't ship a compiler with your app so running arbitrary code from vulnerabilities is significantly harder
+* no runtime evaluation - you don't ship a compiler with your app so running arbitrary code from vulnerabilities is significantly harder
 
-Additionally, Swift's strong type system and sendable checking eliminate entire classes of bugs that are common in other languages. Yes there will always be bugs and security issues in Swift and Vapor, and Vapor has seen a significant rise in security advisories being reported in the last year, mostly due to AI tooling. But generally, Vapor and Swift have a better foundation for security than many other languages. This is reflected in the types of advisories we see, mainly around denial of service attacks and resource exhaustion, as opposed to remote code execution or memory corruption.
+Additionally, Swift's strong type system and sendable checking eliminate entire classes of bugs that are common in other languages. Yes, there will always be bugs and security issues in Swift and Vapor, and Vapor has seen a significant rise in security advisories being reported in the last year, mostly due to AI tooling. But generally, Vapor and Swift have a better foundation for security than many other languages. This is reflected in the types of advisories we see. When Swift hits an out-of-bounds access or integer overflow, for example, it traps the process rather than corrupting memory, so issues are mainly denial of service and resource exhaustion, as opposed to remote code execution.
 
 Whatever framework or language you use, you should always ensure your dependencies are kept up to date. Keep an eye out for security advisories (we always post them on here) and regularly run:
 
